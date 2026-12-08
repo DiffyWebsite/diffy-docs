@@ -18,6 +18,7 @@
 * [Zapier integration (JIRA, Trello, Basecamp integrations)](features/zapier-integration-jira-trello-basecamp-integrations.md)
 * [Bypass protection Cloudfront, Akamai, Incapsula](features/bypass-protection-cloudfront-akamai-incapsula/README.md)
   * [Bypass Akamai protection](features/bypass-protection-cloudfront-akamai-incapsula/bypass-akamai-protection.md)
+  * [Bypass Cloudflare protection](features/bypass-protection-cloudfront-akamai-incapsula/bypass-cloudflare-protection.md)
   * [Bypass Imperva Incapsula protection](features/bypass-protection-cloudfront-akamai-incapsula/bypass-imperva-incapsula-protection.md)
 * [Tags](features/tags.md)
 * [Playwright integration](features/playwright-integration.md)
