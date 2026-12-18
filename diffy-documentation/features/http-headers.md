@@ -14,7 +14,7 @@ To keep screenshots out of Google Analytics, check the user agent before loading
 !navigator.userAgent.includes('DiffyBot/1.0')
 ```
 
-For server-side analytics, exclude requests whose `User-Agent` contains `DiffyBot/1.0`. If you enable **Use our single IP address**, you can also filter by the [Diffy worker IP addresses](diffy-bot.md#how-to-identify-the-bot).
+For server-side analytics, exclude requests whose `User-Agent` contains `DiffyBot/1.0`. You can also filter by [source IP address](diffy-bot.md#source-ip-addresses). Choose the addresses that match your project's proxy setting.
 
 If you previously set a custom `User-Agent` to exclude screenshots from analytics, remove that override. Never use another bot's identity.
 

@@ -36,9 +36,7 @@ Each run loads every configured page once per breakpoint. Project owners can lim
 
 ### How to identify the bot
 
-<table><thead><tr><th width="200">Property</th><th>Value</th></tr></thead><tbody><tr><td>IPv4 address</td><td><code>138.201.56.149</code></td></tr><tr><td>IPv6 address</td><td><code>2a01:4f8:172:1189::2</code></td></tr><tr><td>User-Agent</td><td>Every screenshot request includes <code>DiffyBot/1.0</code>, even if the project uses a custom User-Agent.</td></tr></tbody></table>
-
-The IP addresses above apply when the project has **Use our single IP address** enabled in **Project Settings > Advanced > Optimization**. See [Bypass protection Cloudfront, Akamai, Incapsula](bypass-protection-cloudfront-akamai-incapsula/README.md).
+Every screenshot request includes `DiffyBot/1.0` in the `User-Agent` header, even when a project owner sets a custom browser string. To verify a request from Diffy's infrastructure, look for that token and confirm the [source IP address](#source-ip-addresses) appears in Diffy's published list.
 
 This is the default `User-Agent` header.
 
@@ -46,11 +44,37 @@ This is the default `User-Agent` header.
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 DiffyBot/1.0 (+https://docs.diffy.website/features/diffy-bot)
 ```
 
-Match the `DiffyBot/1.0` token instead of the full browser string. Project owners can change the browser string to test device-specific layouts. See [HTTP headers](http-headers.md) for details and instructions on excluding Diffy from analytics.
+See [HTTP headers](http-headers.md) to test device-specific layouts or exclude Diffy from analytics.
+
+### Source IP addresses
+
+The address your site sees depends on the setting under **Project Settings > Advanced > Optimization > IP address**. The [IP list in JSON format](https://diffy.website/ips.json) includes both the screenshot workers and Diffy's single-IP proxy. Use it for automated checks.
+
+#### No proxy
+
+A Diffy screenshot worker connects directly to your site. Different screenshots can come from different workers.
+
+| Worker IPv4 address | Worker IPv6 address |
+| --- | --- |
+| `94.130.201.185` | `2a01:4f8:13b:2297::2` |
+| `136.243.60.238` | `2a01:4f8:212:1be3::2` |
+| `136.243.57.253` | `2a01:4f8:212:18c9::2` |
+| `142.132.196.22` | `2a01:4f8:261:3e6c::2` |
+| `136.243.175.207` | `2a01:4f8:171:24ee::2` |
+| `94.130.70.237` | `2a01:4f8:10b:3465::2` |
+| `136.243.175.105` | `2a01:4f8:171:2468::2` |
+
+#### Use our single IP address
+
+Diffy routes screenshot requests through its proxy. Your site sees `138.201.56.149` over IPv4 or `2a01:4f8:172:1189::2` over IPv6.
+
+#### Custom proxy
+
+Your site sees the public IP address of the proxy you configured. That address may fall outside Diffy's published IP list.
 
 ### Allowing the bot
 
-If your CDN or firewall blocks Diffy, allow the IP addresses above. For Cloudflare, see [Allow traffic from IP addresses in allowlist](https://developers.cloudflare.com/waf/custom-rules/use-cases/allow-traffic-from-ips-in-allowlist/).
+If you want to allow only one IPv4 and one IPv6 address in your CDN or firewall, [enable **Use our single IP address**](bypass-protection-cloudfront-akamai-incapsula/README.md) and allow the two proxy addresses above. For Cloudflare, see [Allow Diffy screenshots](bypass-protection-cloudfront-akamai-incapsula/bypass-cloudflare-protection.md).
 
 ### Contact
 
