@@ -36,13 +36,17 @@ Each run loads every configured page once per breakpoint. Project owners can lim
 
 ### How to identify the bot
 
-<table><thead><tr><th width="200">Property</th><th>Value</th></tr></thead><tbody><tr><td>IPv4 address</td><td><code>138.201.56.149</code></td></tr><tr><td>IPv6 address</td><td><code>2a01:4f8:172:1189::2</code></td></tr><tr><td>User-Agent</td><td>The default User-Agent of the Chromium version the worker runs. Project owners can change it in project settings.</td></tr></tbody></table>
+<table><thead><tr><th width="200">Property</th><th>Value</th></tr></thead><tbody><tr><td>IPv4 address</td><td><code>138.201.56.149</code></td></tr><tr><td>IPv6 address</td><td><code>2a01:4f8:172:1189::2</code></td></tr><tr><td>User-Agent</td><td>Every screenshot request includes <code>DiffyBot/1.0</code>, even if the project uses a custom User-Agent.</td></tr></tbody></table>
 
-Requests come from this single IP address when the project has **Use single IP address** enabled in **Project Settings > Advanced > Optimization**. See [Bypass protection Cloudfront, Akamai, Incapsula](bypass-protection-cloudfront-akamai-incapsula/README.md).
+The IP addresses above apply when the project has **Use our single IP address** enabled in **Project Settings > Advanced > Optimization**. See [Bypass protection Cloudfront, Akamai, Incapsula](bypass-protection-cloudfront-akamai-incapsula/README.md).
 
-{% hint style="info" %}
-Project owners can set custom HTTP headers, including the User-Agent, for their own projects (see [HTTP headers](http-headers.md)). This is used, for example, to test device-specific layouts on sites they control.
-{% endhint %}
+This is the default `User-Agent` header.
+
+```http
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 DiffyBot/1.0 (+https://docs.diffy.website/features/diffy-bot)
+```
+
+Match the `DiffyBot/1.0` token instead of the full browser string. Project owners can change the browser string to test device-specific layouts. See [HTTP headers](http-headers.md) for details and instructions on excluding Diffy from analytics.
 
 ### Allowing the bot
 
